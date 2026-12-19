@@ -1,0 +1,167 @@
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+
+/* Login Container */
+
+.login-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: #151515;
+    padding: 40px;
+    border: 1px solid #333;
+    border-radius: 10px;
+}
+
+
+/* Login Heading */
+
+.login-container h1 {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+
+/* Remove Decorative Divider */
+
+.divider {
+    display: none;
+}
+
+
+/* Input Boxes */
+
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px;
+    background-color: #222;
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+}
+
+.input-box input::placeholder {
+    color: #aaa;
+}
+
+.input-box input:focus {
+    outline: 1px solid white;
+}
+
+
+/* Remember Me and Forgot Password */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.login-options a {
+    color: lightgray;
+    text-decoration: none;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+
+/* Login Button */
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background-color: lightgray;
+}
+
+
+/* Register Link */
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* Error Message */
+
+.error-message {
+    color: #ff7777;
+    background-color: #301818;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+
+/* Mobile Screen */
+
+@media (max-width: 480px) {
+
+    .login-container {
+        padding: 25px;
+    }
+
+    .login-container h1 {
+        font-size: 28px;
+    }
+
+    .login-options {
+        font-size: 12px;
+    }
+}

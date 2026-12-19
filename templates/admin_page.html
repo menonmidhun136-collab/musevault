@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Module</title>
+</head>
+
+<body>
+
+    <h1>Admin Dashboard</h1>
+
+    <h2>Welcome Admin</h2>
+
+    <hr>
+
+    <!-- Navigation -->
+
+    <a href="#artifact-managers">Manage Artifact Managers</a>
+
+    <a href="#users">Manage Users</a>
+
+    <hr>
+
+    <!-- Artifact Manager Management -->
+
+    <section id="artifact-managers">
+
+        <h2>Manage Artifact Managers</h2>
+
+        <h3>Add Artifact Manager</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Full Name</label><br>
+            <input type="text" name="full_name" required>
+
+            <br><br>
+
+            <label>Username</label><br>
+            <input type="text" name="username" required>
+
+            <br><br>
+
+            <label>Email</label><br>
+            <input type="email" name="email" required>
+
+            <br><br>
+
+            <label>Phone Number</label><br>
+            <input type="tel" name="phone_number" required>
+
+            <br><br>
+
+            <label>Password</label><br>
+            <input type="password" name="password" required>
+
+            <br><br>
+
+            <label>Confirm Password</label><br>
+            <input type="password" name="confirm_password" required>
+
+            <br><br>
+
+            <button type="submit">Create Artifact Manager</button>
+
+        </form>
+
+        <hr>
+
+        <!-- Artifact Manager List -->
+
+        <h3>Artifact Managers</h3>
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td colspan="7">
+                        No artifact managers available.
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <hr>
+
+    <!-- User Management -->
+
+    <section id="users">
+
+        <h2>Manage Users</h2>
+
+        <p>View and manage registered users.</p>
+
+        <a href="/user-module/">View Users</a>
+
+    </section>
+
+    <hr>
+
+    <!-- Logout -->
+
+    <a href="/">Logout</a>
+
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    border-bottom: 1px solid gray;
+}
+
+
+/* Navigation */
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a:hover {
+    color: gray;
+}
+
+
+/* Profile Icon */
+
+.profile {
+    font-size: 25px;
+}
+
+
+/* Welcome Section */
+
+.welcome {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.welcome h1 {
+    font-size: 40px;
+}
+
+.welcome p {
+    margin-top: 15px;
+    color: lightgray;
+}
+
+
+/* Common Sections */
+
+section {
+    padding: 25px 40px;
+}
+
+section h2 {
+    margin-bottom: 15px;
+}
+
+section p {
+    color: gray;
+}
+
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid gray;
+    margin-top: 30px;
+}
