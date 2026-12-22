@@ -2,7 +2,7 @@
 <html>
 
 <head>
-    <title>Admin Module</title>
+    <title>Admin Module | MuseVault</title>
 </head>
 
 <body>
@@ -17,7 +17,13 @@
 
     <a href="#artifact-managers">Manage Artifact Managers</a>
 
-    <a href="#users">Manage Users</a>
+    <a href="{% url 'view_user' %}">View Users</a>
+
+    <a href="{% url 'exhibition' %}">Manage Exhibitions</a>
+
+    <a href="#applications">Exhibition Applications</a>
+
+    <a href="{% url 'workshop_management' %}">Manage Workshops</a>
 
     <hr>
 
@@ -27,49 +33,9 @@
 
         <h2>Manage Artifact Managers</h2>
 
-        <h3>Add Artifact Manager</h3>
-
-        <form method="POST">
-
-            {% csrf_token %}
-
-            <label>Full Name</label><br>
-            <input type="text" name="full_name" required>
-
-            <br><br>
-
-            <label>Username</label><br>
-            <input type="text" name="username" required>
-
-            <br><br>
-
-            <label>Email</label><br>
-            <input type="email" name="email" required>
-
-            <br><br>
-
-            <label>Phone Number</label><br>
-            <input type="tel" name="phone_number" required>
-
-            <br><br>
-
-            <label>Password</label><br>
-            <input type="password" name="password" required>
-
-            <br><br>
-
-            <label>Confirm Password</label><br>
-            <input type="password" name="confirm_password" required>
-
-            <br><br>
-
-            <button type="submit">Create Artifact Manager</button>
-
-        </form>
-
-        <hr>
-
-        <!-- Artifact Manager List -->
+        <a href="{% url 'artifactmanager' %}">
+            Add Artifact Manager
+        </a>
 
         <h3>Artifact Managers</h3>
 
@@ -83,16 +49,39 @@
                     <th>Email</th>
                     <th>Phone Number</th>
                     <th>Status</th>
-                    <th>Actions</th>
                 </tr>
             </thead>
 
             <tbody>
+
+                {% for manager in managers %}
+
                 <tr>
-                    <td colspan="7">
+                    <td>{{ manager.id }}</td>
+                    <td>{{ manager.user.first_name }}</td>
+                    <td>{{ manager.user.username }}</td>
+                    <td>{{ manager.user.email }}</td>
+                    <td>{{ manager.phone_number }}</td>
+
+                    <td>
+                        {% if manager.user.is_active %}
+                        Active
+                        {% else %}
+                        Inactive
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
                         No artifact managers available.
                     </td>
                 </tr>
+
+                {% endfor %}
+
             </tbody>
 
         </table>
@@ -101,23 +90,132 @@
 
     <hr>
 
-    <!-- User Management -->
+    <!-- View Registered Users -->
 
     <section id="users">
 
-        <h2>Manage Users</h2>
+        <h2>Registered Users</h2>
 
-        <p>View and manage registered users.</p>
+        <p>View all registered users.</p>
 
-        <a href="/user-module/">View Users</a>
+        <a href="{% url 'view_user' %}">View Users</a>
 
     </section>
 
     <hr>
 
-    <!-- Logout -->
+    <!-- Exhibition Management -->
 
-    <a href="/">Logout</a>
+    <section id="exhibitions">
+
+        <h2>Manage Exhibitions</h2>
+
+        <p>Create and manage museum exhibitions.</p>
+
+        <a href="{% url 'exhibition' %}">
+            Create Exhibition
+        </a>
+
+    </section>
+
+    <hr>
+
+    <!-- Exhibition Applications -->
+
+    <section id="applications">
+
+        <h2>Exhibition Applications</h2>
+
+        <p>Review and approve participant applications.</p>
+
+        <table border="1" cellpadding="10">
+
+            <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Participant Name</th>
+                    <th>Exhibition Name</th>
+                    <th>Artifact Name</th>
+                    <th>Artifact Description</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for application in applications %}
+
+                <tr>
+                    <td>{{ application.id }}</td>
+
+                    <td>{{ application.user.username }}</td>
+
+                    <td>{{ application.exhibition.name }}</td>
+
+                    <td>{{ application.artifact_name }}</td>
+
+                    <td>{{ application.artifact_description }}</td>
+
+                    <td>{{ application.applied_date }}</td>
+
+                    <td>{{ application.status }}</td>
+
+                    <td>
+
+                        {% if application.status == 'Pending' %}
+
+                        <button type="button">Accept</button>
+
+                        <button type="button">Reject</button>
+
+                        {% else %}
+
+                        {{ application.status }}
+
+                        {% endif %}
+
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8">
+                        No exhibition applications available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <hr>
+
+    <!-- Workshop Management -->
+
+    <section id="workshops">
+
+        <h2>Manage Workshops</h2>
+
+        <p>Create and manage museum workshops.</p>
+
+        <a href="{% url 'workshop_management' %}">
+            Create Workshop
+        </a>
+
+    </section>
+
+    <hr>
+
+    <!-- Home -->
+
+    <a href="{% url 'home' %}">Back to Home </a>
 
 </body>
 

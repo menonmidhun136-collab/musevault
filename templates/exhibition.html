@@ -1,0 +1,62 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create Exhibition | MuseVault</title>
+
+    <link rel="stylesheet" href="{% static 'css/exhibition.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Create Exhibition</h1>
+        <p>Organize and manage museum exhibitions</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label>Exhibition Name</label>
+            <input type="text" name="name" required>
+
+            <label>Description</label>
+            <textarea name="description" rows="4" required></textarea>
+
+            <label>Exhibition Image</label>
+            <input type="file" name="image" accept="image/*" required>
+
+            <label>Venue</label>
+            <input type="text" name="venue" required>
+
+            <label>Start Date</label>
+            <input type="date" name="start_date" required>
+
+            <label>End Date</label>
+            <input type="date" name="end_date" required>
+
+            <label>Opening Time</label>
+            <input type="time" name="opening_time" required>
+
+            <label>Closing Time</label>
+            <input type="time" name="closing_time" required>
+
+            <label>Participation Fee</label>
+            <input type="number" name="ticket_price" min="0" step="0.01" required>
+
+            <label>Maximum Participants</label>
+            <input type="number" name="capacity" min="1" required>
+
+            <button type="submit">Create Exhibition</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

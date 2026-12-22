@@ -1,36 +1,19 @@
-<!-- Conservation management -->
-<section id="conservation">
+<!DOCTYPE html>
+<html lang="en">
 
-    <div class="section-header">
+<head>
+    <meta charset="UTF-8">
+    <title>Museum Artifact</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+    </script>
+</head>
 
-        <h2>Conservation Management</h2>
+<body>
+    <h2>Museum Artifact</h2>
 
-        <button type="button" class="add-btn">
-            + Add Record
-        </button>
+    <model-viewer src="PASTE_DIRECT_GLB_URL_HERE" alt="Museum artifact" camera-controls auto-rotate
+        style="width: 100%; height: 500px;">
+    </model-viewer>
+</body>
 
-    </div>
-
-    <table>
-
-        <thead>
-            <tr>
-                <th>Record ID</th>
-                <th>Artifact Name</th>
-                <th>Condition</th>
-                <th>Preservation Activity</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td colspan="5" class="empty-message">
-                    No conservation records added yet.
-                </td>
-            </tr>
-        </tbody>
-
-    </table>
-
-</section>
+</html>

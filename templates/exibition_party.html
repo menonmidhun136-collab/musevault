@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exhibition Party | MuseVault</title>
+</head>
+
+<body>
+
+    <h1>Exhibition Application</h1>
+
+    <p>Submit an application to conduct an exhibition.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Applicant Name</label><br>
+        <input type="text" name="applicant_name" required>
+        <br><br>
+
+        <label>Organization Name (if applicable)</label><br>
+        <input type="text" name="organization_name">
+        <br><br>
+
+        <label>Email</label><br>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Phone Number</label><br>
+        <input type="tel" name="phone_number" required>
+        <br><br>
+
+        <label>Exhibition Name</label><br>
+        <input type="text" name="exhibition_name" required>
+        <br><br>
+
+        <label>Exhibition Description</label><br>
+        <textarea name="description" required></textarea>
+        <br><br>
+
+        <label>Purpose of Exhibition</label><br>
+        <textarea name="purpose" required></textarea>
+        <br><br>
+
+        <label>Exhibition Type</label><br>
+        <select name="exhibition_type" required>
+            <option value="">Select Type</option>
+            <option value="Physical">Physical</option>
+            <option value="Digital">Digital</option>
+        </select>
+        <br><br>
+
+        <label>Proposed Start Date</label><br>
+        <input type="date" name="start_date" required>
+        <br><br>
+
+        <label>Proposed End Date</label><br>
+        <input type="date" name="end_date" required>
+        <br><br>
+
+        <label>Number of Artifacts</label><br>
+        <input type="number" name="artifact_count" min="1" required>
+        <br><br>
+
+        <label>Supporting Document (Optional)</label><br>
+        <input type="file" name="document" accept=".pdf">
+        <br><br>
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+</body>
+
+</html>

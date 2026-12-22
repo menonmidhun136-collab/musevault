@@ -4,51 +4,64 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>MuseVault | User Page</title>
 
-    <!-- CSS linking -->
     <link rel="stylesheet" href="{% static 'css/user.css' %}">
+
 </head>
 
 <body>
 
-    <!-- Navigation bar -->
+    <!-- Navigation Bar -->
+
     <header class="navbar">
 
         <h2>MuseVault</h2>
 
         <nav>
+
             <a href="#artifacts">Artifacts</a>
+
             <a href="#collections">Collections</a>
+
             <a href="#heritage">Heritage</a>
-            <a href="#exhibitions">Exhibitions</a>
+
+            <a href="{% url 'exibition_homepage' %}">Exhibitions</a>
+
+            <a href="{% url 'workshop_homepage' %}">Workshops</a>
+
         </nav>
 
         <div class="profile">
+
             {{ request.user.username }}
+
         </div>
 
     </header>
 
 
-    <!-- Welcome section -->
+    <!-- Welcome Section -->
+
     <section class="welcome">
 
         <h1>Explore the Past</h1>
+
         <p>Discover historical artifacts and cultural treasures.</p>
 
     </section>
 
 
-    <!-- Artifact collection section -->
+    <!-- Artifact Collection -->
+
     <section id="artifacts">
 
         <h2>Artifact Collection</h2>
 
-        <!-- Search and category filter -->
         <form method="GET" class="search-box">
 
             <input type="search" name="search" placeholder="Search artifacts...">
@@ -56,11 +69,17 @@
             <select name="category">
 
                 <option value="">All Categories</option>
+
                 <option value="sculptures">Sculptures</option>
+
                 <option value="coins">Coins</option>
+
                 <option value="pottery">Pottery</option>
+
                 <option value="paintings">Paintings</option>
+
                 <option value="historical_weapons">Historical Weapons</option>
+
                 <option value="fossils">Fossils</option>
 
             </select>
@@ -78,7 +97,8 @@
     </section>
 
 
-    <!-- Collections section -->
+    <!-- Collections Section -->
+
     <section id="collections">
 
         <h2>Collections</h2>
@@ -92,7 +112,8 @@
     </section>
 
 
-    <!-- Heritage section -->
+    <!-- Heritage Section -->
+
     <section id="heritage">
 
         <h2>Cultural Heritage</h2>
@@ -102,17 +123,42 @@
     </section>
 
 
-    <!-- Exhibition section -->
+    <!-- Exhibition Section -->
+
     <section id="exhibitions">
 
         <h2>Upcoming Exhibitions</h2>
 
-        <p class="empty-message">No upcoming exhibitions.</p>
+        <p>Discover historical exhibitions and cultural displays.</p>
+
+        <a href="{% url 'exibition_homepage' %}">
+
+            View Exhibitions
+
+        </a>
+
+    </section>
+
+
+    <!-- Workshop Section -->
+
+    <section id="workshops">
+
+        <h2>Upcoming Workshops</h2>
+
+        <p>Explore and participate in museum workshops.</p>
+
+        <a href="{% url 'workshop_homepage' %}">
+
+            View Workshops
+
+        </a>
 
     </section>
 
 
     <!-- Footer -->
+
     <footer>
 
         <p>&copy; 2027 MuseVault. All Rights Reserved.</p>

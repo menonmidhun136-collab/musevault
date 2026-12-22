@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Report Management | MuseVault</title>
+</head>
+
+<body>
+
+    <h1>Report Management</h1>
+
+    <a href="{% url 'admin_page' %}">Back to Dashboard</a>
+
+    <hr>
+
+    <h2>Generate Report</h2>
+
+    <form method="GET">
+
+        <label>Report Type</label><br>
+
+        <select name="report_type" required>
+
+            <option value="">Select Report Type</option>
+
+            <option value="users">User Report</option>
+
+            <option value="managers">Artifact Manager Report</option>
+
+            <option value="artifacts">Artifact Report</option>
+
+            <option value="heritage">Heritage Report</option>
+
+            <option value="collections">Collection Report</option>
+
+            <option value="categories">Category Report</option>
+
+            <option value="conservation">Conservation Report</option>
+
+            <option value="exhibitions">Exhibition Report</option>
+
+            <option value="workshops">Workshop Report</option>
+
+            <option value="bookings">Booking Report</option>
+
+            <option value="payments">Payment Report</option>
+
+        </select>
+
+        <br><br>
+
+        <label>From Date</label><br>
+        <input type="date" name="from_date">
+        <br><br>
+
+        <label>To Date</label><br>
+        <input type="date" name="to_date">
+        <br><br>
+
+        <button type="submit">Generate Report</button>
+
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Report Summary</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Details</th>
+            <th>Total</th>
+        </tr>
+
+        <tr>
+            <td>Registered Users</td>
+            <td>{{ total_users }}</td>
+        </tr>
+
+        <tr>
+            <td>Artifact Managers</td>
+            <td>{{ total_managers }}</td>
+        </tr>
+
+        <tr>
+            <td>Artifacts</td>
+            <td>{{ total_artifacts }}</td>
+        </tr>
+
+        <tr>
+            <td>Collections</td>
+            <td>{{ total_collections }}</td>
+        </tr>
+
+        <tr>
+            <td>Exhibitions</td>
+            <td>{{ total_exhibitions }}</td>
+        </tr>
+
+        <tr>
+            <td>Workshops</td>
+            <td>{{ total_workshops }}</td>
+        </tr>
+
+        <tr>
+            <td>Bookings</td>
+            <td>{{ total_bookings }}</td>
+        </tr>
+
+        <tr>
+            <td>Total Revenue</td>
+            <td>₹{{ total_revenue }}</td>
+        </tr>
+
+    </table>
+
+    <hr>
+
+    <h2>Generated Report</h2>
+
+    <table border="1" cellpadding="10">
+
+        {% if report_headers %}
+
+        <tr>
+            {% for header in report_headers %}
+            <th>{{ header }}</th>
+            {% endfor %}
+        </tr>
+
+        {% endif %}
+
+        {% for row in report_data %}
+
+        <tr>
+            {% for value in row %}
+            <td>{{ value }}</td>
+            {% endfor %}
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td>No report data available</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <button onclick="window.print()">Print / Save as PDF</button>
+
+</body>
+
+</html>

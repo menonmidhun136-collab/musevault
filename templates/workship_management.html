@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Workshop Management</title>
+</head>
+
+<body>
+
+    <h1>Workshop Management</h1>
+
+    <h2>Add Workshop</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Workshop Name</label><br>
+        <input type="text" name="workshop_name" required>
+        <br><br>
+
+        <label>Description</label><br>
+        <textarea name="description" required></textarea>
+        <br><br>
+
+        <label>Workshop Image</label><br>
+        <input type="file" name="image" accept="image/*">
+        <br><br>
+
+        <label>Instructor Name</label><br>
+        <input type="text" name="instructor" required>
+        <br><br>
+
+        <label>Date</label><br>
+        <input type="date" name="date" required>
+        <br><br>
+
+        <label>Time</label><br>
+        <input type="time" name="time" required>
+        <br><br>
+
+        <label>Duration</label><br>
+        <input type="text" name="duration" required>
+        <br><br>
+
+        <label>Venue</label><br>
+        <input type="text" name="venue" required>
+        <br><br>
+
+        <label>Registration Fee</label><br>
+        <input type="number" name="fee" min="0" required>
+        <br><br>
+
+        <label>Maximum Participants</label><br>
+        <input type="number" name="capacity" min="1" required>
+        <br><br>
+
+        <button type="submit">Add Workshop</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Available Workshops</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Workshop Name</th>
+            <th>Instructor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Venue</th>
+            <th>Fee</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for workshop in workshops %}
+
+        <tr>
+            <td>{{ workshop.workshop_name }}</td>
+            <td>{{ workshop.instructor }}</td>
+            <td>{{ workshop.date }}</td>
+            <td>{{ workshop.time }}</td>
+            <td>{{ workshop.venue }}</td>
+            <td>{{ workshop.fee }}</td>
+            <td>{{ workshop.capacity }}</td>
+
+            <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+                <button type="button">View Participants</button>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="8">No workshops available</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{% url 'admin_page' %}">Back to Dashboard</a>
+
+</body>
+
+</html><!DOCTYPE html>
+<html>
+
+<head>
+    <title>Workshop Management | MuseVault</title>
+</head>
+
+<body>
+
+    <h1>Workshop Management</h1>
+
+    <a href="{% url 'admin_page' %}">Back to Dashboard</a>
+
+    <hr>
+
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+
+    <h2>Create Workshop</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Workshop Name</label><br>
+        <input type="text" name="workshop_name" required>
+        <br><br>
+
+        <label>Description</label><br>
+        <textarea name="description" required></textarea>
+        <br><br>
+
+        <label>Workshop Image</label><br>
+        <input type="file" name="image" accept="image/*">
+        <br><br>
+
+        <label>Instructor Name</label><br>
+        <input type="text" name="instructor" required>
+        <br><br>
+
+        <label>Date</label><br>
+        <input type="date" name="date" required>
+        <br><br>
+
+        <label>Time</label><br>
+        <input type="time" name="time" required>
+        <br><br>
+
+        <label>Duration</label><br>
+        <input type="text" name="duration" required>
+        <br><br>
+
+        <label>Venue</label><br>
+        <input type="text" name="venue" required>
+        <br><br>
+
+        <label>Registration Fee</label><br>
+        <input type="number" name="fee" min="0" step="0.01" required>
+        <br><br>
+
+        <label>Maximum Participants</label><br>
+        <input type="number" name="capacity" min="1" required>
+        <br><br>
+
+        <button type="submit">Create Workshop</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Workshop List</h2>
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Workshop Name</th>
+            <th>Description</th>
+            <th>Instructor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Duration</th>
+            <th>Venue</th>
+            <th>Fee</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for workshop in workshops %}
+
+        <tr>
+
+            <td>{{ workshop.id }}</td>
+
+            <td>
+                {% if workshop.image %}
+                <img src="{{ workshop.image.url }}" width="100" alt="Workshop">
+                {% else %}
+                No Image
+                {% endif %}
+            </td>
+
+            <td>{{ workshop.workshop_name }}</td>
+            <td>{{ workshop.description }}</td>
+            <td>{{ workshop.instructor }}</td>
+            <td>{{ workshop.date }}</td>
+            <td>{{ workshop.time }}</td>
+            <td>{{ workshop.duration }}</td>
+            <td>{{ workshop.venue }}</td>
+            <td>₹{{ workshop.fee }}</td>
+            <td>{{ workshop.capacity }}</td>
+
+            <td>
+                <button type="button">Edit</button>
+                <button type="button">Delete</button>
+                <button type="button">View Participants</button>
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="12">No workshops available</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

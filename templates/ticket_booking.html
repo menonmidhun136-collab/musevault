@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exhibition Booking</title>
+</head>
+
+<body>
+
+    <h1>Book Exhibition Ticket</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name</label><br>
+        <input type="text" name="full_name" required>
+        <br><br>
+
+        <label>Email</label><br>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Phone Number</label><br>
+        <input type="tel" name="phone" required>
+        <br><br>
+
+        <label>Exhibition Name</label><br>
+        <input type="text" name="exhibition" required>
+        <br><br>
+
+        <label>Visit Date</label><br>
+        <input type="date" name="visit_date" required>
+        <br><br>
+
+        <label>Number of Tickets</label><br>
+        <input type="number" name="tickets" min="1" required>
+        <br><br>
+
+        <button type="submit">Book Ticket</button>
+
+    </form>
+
+</body>
+
+</html>

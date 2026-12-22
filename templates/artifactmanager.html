@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Artifact Manager Registration</title>
+</head>
+
+<body>
+
+    <h1>ARTIFACT MANAGER REGISTRATION</h1>
+
+    <hr>
+
+    <section id="artifact-managers">
+
+        <h2>Manage Artifact Managers</h2>
+
+        <h3>Add Artifact Manager</h3>
+
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Full Name</label><br>
+            <input type="text" name="full_name" required>
+
+            <br><br>
+
+            <label>Username</label><br>
+            <input type="text" name="username" required>
+
+            <br><br>
+
+            <label>Email</label><br>
+            <input type="email" name="email" required>
+
+            <br><br>
+
+            <label>Phone Number</label><br>
+            <input type="tel" name="phone_number" required>
+
+            <br><br>
+
+            <label>Password</label><br>
+            <input type="password" name="password" required>
+
+            <br><br>
+
+            <label>Confirm Password</label><br>
+            <input type="password" name="confirm_password" required>
+
+            <br><br>
+
+            <button type="submit">
+                Create Artifact Manager
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h3>Artifact Managers</h3>
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Phone Number</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for manager in managers %}
+
+                <tr>
+                    <td>{{ manager.id }}</td>
+                    <td>{{ manager.full_name }}</td>
+                    <td>{{ manager.user.username }}</td>
+                    <td>{{ manager.user.email }}</td>
+                    <td>{{ manager.phone_number }}</td>
+
+                    <td>
+                        {% if manager.user.is_active %}
+                        Active
+                        {% else %}
+                        Inactive
+                        {% endif %}
+                    </td>
+
+                    <td>Not implemented</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7">
+                        No artifact managers available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <hr>
+
+</body>
+
+</html>

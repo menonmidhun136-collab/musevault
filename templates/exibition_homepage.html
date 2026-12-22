@@ -1,0 +1,99 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuseVault | Exhibitions</title>
+
+    <link rel="stylesheet" href="{% static 'css/exhibition.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>MuseVault</h1>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#exhibitions">Exhibitions</a>
+            <a href="#upcoming">Upcoming Events</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+        <h1>Discover Our Exhibitions</h1>
+
+        <p>Explore history, culture and extraordinary artifacts.</p>
+
+        <a href="#exhibitions">Explore Exhibitions</a>
+    </section>
+
+    <!-- Current Exhibitions -->
+
+    <section id="exhibitions">
+
+        <h2>Current Exhibitions</h2>
+
+        <div class="exhibition-container">
+
+            <div class="exhibition-card">
+                <img src="{% static 'image/ancient.jpg' %}" alt="Ancient History">
+
+                <h3>Ancient Civilizations</h3>
+                <p>Discover artifacts from ancient civilizations.</p>
+
+                <button>View Details</button>
+                <button>Book Ticket</button>
+            </div>
+
+            <div class="exhibition-card">
+                <img src="{% static 'image/heritage.jpg' %}" alt="Indian Heritage">
+
+                <h3>Indian Heritage</h3>
+                <p>Explore the rich cultural heritage of India.</p>
+
+                <button>View Details</button>
+                <button>Book Ticket</button>
+            </div>
+
+            <div class="exhibition-card">
+                <img src="{% static 'image/royal.jpg' %}" alt="Royal Collection">
+
+                <h3>Royal Collections</h3>
+                <p>Discover historical royal treasures and collections.</p>
+
+                <button>View Details</button>
+                <button>Book Ticket</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Upcoming Exhibitions -->
+
+    <section id="upcoming">
+
+        <h2>Upcoming Exhibitions</h2>
+
+        <div class="exhibition-card">
+            <h3>History Through Time</h3>
+            <p>Coming Soon</p>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>&copy; 2027 MuseVault. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
